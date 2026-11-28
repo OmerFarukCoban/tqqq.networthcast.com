@@ -29,7 +29,7 @@ from datetime import datetime, timedelta
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 
-EXPECTED_CODE44_SHA256 = 'd35cd970ceded618c78be415abcc5d1cfd4db6804494913e5e997e24c21cd894'
+EXPECTED_CODE44_SHA256 = 'dfe9b9ac062130697d696cd123f51745e75ff92ea7191770fa8afb3809bab0b9'
 EXPECTED_TRADES_2010_2025_SHA256 = 'efd3567f004d7c14da6d44cd465cc47cbf3cb7603045809e4965b990ee4fc05c'
 EXPECTED_TRADES_2010_2026_SHA256 = '0391346fae8794a150056d34ae3313d877ae30e6f0116f2e62b8742553164c40'
 
@@ -49,7 +49,7 @@ EXPECTED_DEFAULTS = {
     'vetoEnd': '"cycle"',
     'splitDays': 'true',
     'cashRate': '4',
-    'tradeCost': '0.02',
+    'tradeCost': '0',
 }
 
 
@@ -132,7 +132,7 @@ def run_strategy_44(data, start_date, end_date=None):
     W = 250
     over = 0.55
     exitB = -0.28
-    cost = 0.0002
+    cost = 0.0
     day_rate = (1.0 + 0.04) ** (1.0 / 252.0) - 1.0
     nfci_th = 0.4
     slope_gate = 20.0
@@ -358,7 +358,7 @@ def main():
             f"2010-2025 trade sequence changed! count={len(r25['trades'])}, "
             f"hash={r25['trade_hash']} (expected {EXPECTED_TRADES_2010_2025_SHA256})"
         )
-    if abs(r25['cagr'] - 82.91) > 0.05 or abs(r25['max_dd'] - 60.17) > 0.05:
+    if abs(r25['cagr'] - 83.41) > 0.05 or abs(r25['max_dd'] - 60.17) > 0.05:
         errors.append(f"2010-2025 metrics drifted: CAGR={r25['cagr']}% DD={r25['max_dd']}%")
 
     r26 = run_strategy_44(data, '2010-02-11', '2026-11-20')

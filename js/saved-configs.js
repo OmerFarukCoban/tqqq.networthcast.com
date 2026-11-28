@@ -612,11 +612,11 @@ WHAT DOES BECOME A PARAM:
    money is not silently dead.
 5. ALWAYS include a trading-cost dropdown, exactly this one (it matches the app's other strategies):
      { id: "tradeCost", label: "Trading cost (%)", text: "Each buy and sell costs {} of the amount traded.",
-       unit: "%", fit: false, default: 0.02, options: [0,0.01,0.02,0.03,0.05,0.1,0.15,0.2,0.25,0.3,0.5,0.75,1] }
+       unit: "%", fit: false, default: 0, options: [0,0.01,0.02,0.03,0.05,0.1,0.15,0.2,0.25,0.3,0.5,0.75,1] }
    Charge it as a percentage of the dollar amount TRADED, on every leg of every trade — each sell,
    each buy, both halves of a switch, and every ease-in slice — deduct it from the proceeds (or from
-   the cash being deployed), and log it as "fee" on that row. A strategy that trades often has to pay
-   for it, so never leave this out and never default it to 0.
+   the cash being deployed), and log it as "fee" on that row. Keep this setting available (defaulting
+   to 0) so the user can test higher trading costs at any time.
 
 FEW KNOBS, BUT EACH ONE FINELY GRADED. Opening a dropdown re-runs the whole strategy once per option
 and draws each option's final value as a bar, so the user can scan the range at a glance. That only
@@ -922,7 +922,7 @@ from them at every daily close. Leave it out when each log row holds one fund (h
       0,0.25,0.5,0.75,1,1.25,1.5,1.75,2,2.5,3,3.5,4,4.5,5,6,7,8,10] },
     { id: "cashRate", label: "Cash interest (%/yr)", text: "Cash earns {} a year.", unit: "%", fit: false, default: 4, options: [
       0,0.5,1,1.5,2,2.5,3,3.5,4,4.5,5,5.5,6,7,8] },
-    { id: "tradeCost", label: "Trading cost (%)", text: "Each buy and sell costs {} of the amount traded.", unit: "%", fit: false, default: 0.02, options: [
+    { id: "tradeCost", label: "Trading cost (%)", text: "Each buy and sell costs {} of the amount traded.", unit: "%", fit: false, default: 0, options: [
       0,0.01,0.02,0.03,0.05,0.1,0.15,0.2,0.25,0.3,0.5,0.75,1] }
   ],
   columns: [
